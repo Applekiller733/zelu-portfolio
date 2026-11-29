@@ -6,8 +6,7 @@ The site is in English at `/` and in Romanian under `/ro/`, with the same paths
 otherwise; every page and project exists in both. The owner talks to Claude in
 Romanian; reply in Romanian.
 
-Design and code started from mihaicristian.dev, adapted with permission; the
-layout now follows its current split design. Keep that look: the identity
+Keep the current look: the identity
 column on the left (name, role, status, sections, links, EN/RO) and the page on
 the right, no header or footer, light/dark from the system only (no toggle),
 Inter plus Meslo mono, the custom cursor, Lenis smooth scroll, the entrance

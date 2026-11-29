@@ -1,11 +1,9 @@
 # horatiu-portfolio
 
-My personal site: a single column of text, the projects I've built, and a
-procedural pattern in the margin. Built with [Astro](https://astro.build),
-hand-written CSS, and no component libraries.
-
-The design and code are adapted, with permission, from
-[mihaicristian.dev](https://mihaicristian.dev) by Mihai-Cristian Farcaș.
+My personal site, in English and Romanian: who I am on the left, and on the
+right the projects I've built, where I've worked and studied, and what I'm
+doing now. Built with [Astro](https://astro.build), hand-written CSS, and no
+component libraries.
 
 ## Running it
 
@@ -24,19 +22,23 @@ Then open http://localhost:4321. Other scripts:
 
 ```
 src/
-  components/   CustomCursor, PassionPattern, Rail, Shot, and the page bodies
-  content/      projects and writing, as MDX
-  data/         site metadata and links (site.ts)
-  layouts/      Base.astro — the shared <head>, fonts, and shell
-  pages/        index, the 404, /projects, /writing, and the RSS feed
+  components/   Shell (the identity column), Glyphs, CustomCursor, Shot, Rich,
+                TraceChart, and the page bodies
+  content/      projects (en/ and ro/) and writing, as MDX
+  data/         site.ts — name, links, about, experience, languages, Now
+  i18n/         ui.ts — interface copy in both languages and the path helpers
+  layouts/      Base.astro — the shared <head> and fonts
+  pages/        English pages, Romanian ones under ro/, the 404, the RSS feed
+  scripts/      glyphs.ts — the Greek letters and pixel dust behind the page
   styles/       global.css — colors, type, and the reset
 ```
 
 ## Adding a project
 
-Drop an `.mdx` file into `src/content/projects/`; the filename becomes the URL
-slug. The frontmatter schema lives in `src/content.config.ts`, and
-`src/assets/projects/README.md` explains screenshots and recordings.
+Add an `.mdx` file to both `src/content/projects/en/` and
+`src/content/projects/ro/`; the filename becomes the URL slug. The frontmatter
+schema lives in `src/content.config.ts`, and `src/assets/projects/README.md`
+explains screenshots and recordings.
 
 Deployed on Vercel: `main` is production, every branch and pull request gets a
 preview URL.
