@@ -1,294 +1,78 @@
 ---
-/* The homepage content. */
-import Base from "../../layouts/Base.astro";
-import PassionPattern from "../PassionPattern.astro";
+/* The home page: a few lines about me, and four projects worth opening. */
+import Shell from "../Shell.astro";
+import Rich from "../Rich.astro";
 import { site } from "../../data/site";
 import { getProjects, projectPath } from "../../data/projects";
-import { getPosts, postDateFmt, postPath } from "../../data/writing";
+import { localePath, ui, type Lang } from "../../i18n/ui";
 
-const posts = (await getPosts()).slice(0, 3);
-const projects = (await getProjects())
-  .filter((p) => p.data.featured)
-  .sort(
-    (a, b) =>
-      (a.data.homeOrder ?? Infinity) - (b.data.homeOrder ?? Infinity),
-  );
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const featured = (await getProjects(lang))
+	.filter((p) => p.data.featured)
+	.sort(
+		(a, b) =>
+			(a.data.homeOrder ?? Infinity) - (b.data.homeOrder ?? Infinity),
+	);
 ---
 
-<Base router>
-  <header class="s" style="--i: 0">
-    <div class="top">
-      <div>
-        <h1>{site.name}</h1>
-        <p class="role mono">{site.role}</p>
-      </div>
-      {
-        site.openToWork && (
-          <p class="status mono">
-            <span class="dot" aria-hidden="true" />
-            Open to remote work
-          </p>
-        )
-      }
-    </div>
-    <p class="intro">
-      I build data pipelines, and the products and tools around them.
-      <br/>Based in Cluj-Napoca, Romania.
-    </p>
-    <ul class="links mono" role="list">
-      {
-        site.links.map((l) => {
-          const newTab = l.newTab || l.href.startsWith("http");
-          return (
-            <li>
-              <a
-                href={l.href}
-                target={newTab ? "_blank" : undefined}
-                rel={newTab ? "noopener" : undefined}
-              >
-                {l.label}
-              </a>
-            </li>
-          );
-        })
-      }
-    </ul>
-  </header>
+<Shell {lang} home>
+  <div class="about">
+    {
+      site.about[lang].map((para, i) => (
+        <p class="s" style={`--i: ${i + 1}`}>
+          <Rich parts={para} />
+        </p>
+      ))
+    }
+  </div>
 
-  <section class="s experience" style="--i: 1" aria-label="Background">
-    {site.work.map((paragraph) => <p>{paragraph}</p>)}
-  </section>
-
-  <section class="s" style="--i: 2" aria-labelledby="now">
-    <h2 id="now">Now</h2>
-    <p>
-      MSc in High Performance Computing and Big Data at Babeș-Bolyai
-      University, after a BSc in Mathematics and Computer Science there in 2026.
-    </p>
-  </section>
-
-  <section class="s" style="--i: 3" aria-labelledby="projects">
-    <h2 id="projects">Selected projects</h2>
-    <ul role="list">
+  <section class="s" style="--i: 4" aria-labelledby="selected">
+    <h2 id="selected" class="label">{t.selected}</h2>
+    <ul class="list" role="list">
       {
-        projects.map((p) => (
-          <li class="project">
-            <h3>
-              <a href={projectPath(p.id)}>{p.data.title}</a>
-              <span class="mono tech">{p.data.tech}</span>
-            </h3>
-            <p>{p.data.description}</p>
+        featured.map((p) => (
+          <li>
+            <p class="head">
+              <a href={projectPath(lang, p.slug)}>{p.data.title}</a>
+            </p>
+            <p class="sub">{p.data.description}</p>
           </li>
         ))
       }
     </ul>
-    <p class="all">
-      <a href="/projects/">
-        All projects <span class="arrow">→</span>
-      </a>
+    <p class="all mono no-select">
+      <a href={localePath(lang, "/projects/")} data-scramble>{t.allProjects}</a>
+      <span class="arrow" aria-hidden="true">→</span>
     </p>
   </section>
-
-  {
-    posts.length > 0 && (
-      <section class="s" style="--i: 4" aria-labelledby="writing">
-        <h2 id="writing">Writing</h2>
-        <ul role="list">
-          {posts.map((post) => (
-            <li class="post">
-              <a href={postPath(post.id)}>{post.data.title}</a>
-              <span class="mono">{postDateFmt.format(post.data.date)}</span>
-            </li>
-          ))}
-        </ul>
-        <p class="all">
-          <a href="/writing/">
-            All writing <span class="arrow">→</span>
-          </a>
-        </p>
-      </section>
-    )
-  }
-
-  <PassionPattern />
-</Base>
+</Shell>
 
 <style>
-  .role {
-    margin-top: 0.125rem;
-  }
-
-  /* ---- availability: the one live thing in the header ---- */
-
-  .top {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.625rem 1.5rem;
-  }
-
-  .status {
-    --live: #2e9d6a;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--text);
-    white-space: nowrap;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .status {
-      --live: #56c2a8;
-    }
-  }
-
-  .dot {
-    position: relative;
-    flex: none;
-    width: 0.4375rem;
-    height: 0.4375rem;
-    border-radius: 50%;
-    background: var(--live);
-  }
-
-  /* A slow ring breathing out of the dot, like a status light. */
-  .dot::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: var(--live);
-    animation: ping 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
-  }
-
-  @keyframes ping {
-    0% {
-      transform: scale(1);
-      opacity: 0.55;
-    }
-    70%,
-    100% {
-      transform: scale(3);
-      opacity: 0;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .dot::after {
-      animation: none;
-      opacity: 0;
-    }
-  }
-
-  header p.intro {
-    margin-top: 1.25rem;
-  }
-
-  .links {
-    list-style: none;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
-    margin-top: 1.25rem;
-  }
-
-  .links a {
-    color: var(--muted);
-  }
-
-  .links a:hover {
-    color: var(--accent);
-  }
-
-  @media (max-width: 480px) {
-    .links {
-      gap: 0.5rem 1rem;
-    }
+  .about p + p {
+    margin-top: 1rem;
   }
 
   section {
-    margin-top: 3.5rem;
-  }
-
-  section > p,
-  section > ul {
-    margin-top: 0.875rem;
-  }
-
-  section ul {
-    list-style: none;
-    padding: 0;
-  }
-
-  .project {
-    margin: 0 -0.875rem;
-    padding: 0.875rem;
-    border-radius: 8px;
-  }
-
-  .project + .project {
-    margin-top: 0.25rem;
-  }
-
-  .project h3 {
-    display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-  }
-
-  .project h3 a {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .project p {
-    color: var(--muted);
-    margin-top: 0.25rem;
-    font-size: 0.9375rem;
-  }
-
-  .experience > p:first-child {
-    margin-top: 0;
-  }
-
-  .experience p + p {
-    margin-top: 0.875rem;
-  }
-
-  .post {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-
-  .post + .post {
-    margin-top: 0.5rem;
-  }
-
-  .post .mono {
-    white-space: nowrap;
-  }
-
-  @media (max-width: 480px) {
-    .post {
-      display: block;
-    }
-
-    .post .mono {
-      display: block;
-      margin-top: 0.125rem;
-    }
+    margin-top: 2.75rem;
   }
 
   .all {
-    color: var(--muted);
+    margin-top: 1.25rem;
+    display: flex;
+    gap: 0.5rem;
   }
 
-  .all {
-    margin-top: 0.875rem;
+  .all a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .all a:hover {
+    color: var(--accent);
   }
 </style>

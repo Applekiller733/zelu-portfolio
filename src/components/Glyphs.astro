@@ -1,0 +1,28 @@
+---
+/* The glyph field behind every page. Persisted across client navigations, so
+   the dust keeps drifting instead of starting over. Pure ornament: hidden
+   from assistive tech and never takes the pointer. See src/scripts/glyphs.ts. */
+---
+
+<div class="glyph-field" aria-hidden="true" transition:persist="glyphs">
+  <canvas id="glyph-field"></canvas>
+</div>
+
+<script>
+  import "../scripts/glyphs";
+</script>
+
+<style>
+  .glyph-field {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>

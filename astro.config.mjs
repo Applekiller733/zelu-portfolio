@@ -17,6 +17,13 @@ const hasPosts = readdirSync("./src/content/writing").some((f) =>
 
 export default defineConfig({
 	site: "https://horatiu-portfolio.vercel.app",
+	/* English at the root, Romanian under /ro/. Paths are otherwise the same
+	   in both; src/i18n/ui.ts holds the helpers and the interface copy. */
+	i18n: {
+		locales: ["en", "ro"],
+		defaultLocale: "en",
+		routing: { prefixDefaultLocale: false },
+	},
 	/* Both faces are cut to the site's glyphs and weights by
 	   scripts/build-fonts.sh. `swap` is only safe because Base.astro holds the
 	   page until they load.
@@ -64,6 +71,7 @@ export default defineConfig({
 		mdx(),
 		sitemap({
 			filter: (page) => hasPosts || !new URL(page).pathname.startsWith("/writing/"),
+			i18n: { defaultLocale: "en", locales: { en: "en-US", ro: "ro-RO" } },
 		}),
 	],
 	markdown: {

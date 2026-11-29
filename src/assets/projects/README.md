@@ -2,13 +2,14 @@
 
 Drop screenshots in here, then point the project's frontmatter at them.
 
-Every entry under `shots:` in `src/content/projects/*.mdx` renders a placeholder
+Every entry under `shots:` in `src/content/projects/{en,ro}/*.mdx` renders a placeholder
 frame until it has a `src`. To use a real image, add the file here and fill it
-in — the path is relative to the `.mdx` file:
+in — the path is relative to the `.mdx` file, and both language versions of a
+project point at the same image:
 
 ```yaml
 shots:
-  - src: ../../assets/projects/atlas-search.png
+  - src: ../../../assets/projects/atlas-search.png
     alt: The answer panel, with a citation open beside the source PDF.
     caption: Asking a question, with the answer cited back to the source page.
 ```
@@ -41,8 +42,8 @@ them:
 
 ```yaml
 shots:
-  - src: ../../assets/projects/pq-boringtun-benchmarks.png
-    srcDark: ../../assets/projects/pq-boringtun-benchmarks-dark.png
+  - src: ../../../assets/projects/pq-boringtun-benchmarks.png
+    srcDark: ../../../assets/projects/pq-boringtun-benchmarks-dark.png
     caption: What it costs, measured on a laptop and an edge device.
 ```
 
@@ -58,8 +59,8 @@ frame, and give the shot both:
 
 ```yaml
 shots:
-  - src: ../../assets/projects/ukiyo-editing.png
-    video: ../../assets/projects/ukiyo-editing.mp4
+  - src: ../../../assets/projects/ukiyo-editing.png
+    video: ../../../assets/projects/ukiyo-editing.mp4
     alt: What happens in the recording, for screen readers.
     caption: Editing a file, then opening another from the explorer.
 ```

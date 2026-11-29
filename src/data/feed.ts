@@ -9,7 +9,7 @@ export async function feed(context: { site?: URL | undefined }) {
 
 	return rss({
 		title: site.name,
-		description: site.description,
+		description: site.description.en,
 		site: context.site!,
 		customData: "<language>en</language>",
 		items: posts.map((post) => ({

@@ -1,15 +1,26 @@
 ---
-import Base from "../layouts/Base.astro";
+import Shell from "../components/Shell.astro";
 ---
 
-<Base title="Not found" router>
-  <h1 class="s" style="--i: 0">There’s nothing at this address.</h1>
-  <p class="s mono links" style="--i: 1">
+<Shell lang="en" title="Not found" translated={false}>
+  <h1 class="s" style="--i: 1">There’s nothing at this address.</h1>
+  <p class="s" style="--i: 2" lang="ro">Nu e nimic la adresa asta.</p>
+  <p class="s mono links" style="--i: 3">
     <a href="/">← home</a>
+    <a href="/ro/" lang="ro">← acasă</a>
   </p>
-</Base>
+</Shell>
 
 <style>
+  h1 {
+    font-size: 1.0625rem;
+  }
+
+  p[lang] {
+    color: var(--muted);
+    margin-top: 0.25rem;
+  }
+
   .links {
     display: flex;
     gap: 1.5rem;

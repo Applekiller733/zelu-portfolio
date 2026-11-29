@@ -1,14 +1,12 @@
 ---
 title: Perfect Shift
 description: A timing game about changing gear at exactly the right moment, styled like a car's dashboard. A proof of concept for in-car infotainment.
-group: Products
+group: concepts
 order: 2
 years: "2026"
 role: Personal project, built alone
 status: Playable prototype
 tech: Unity 6 · C# · URP · Unity Test Framework
-featured: true
-homeOrder: 3
 features:
   - title: Launch control
     body: Every run starts on the line. Hold to rev and keep the needle inside a target band through a three-light countdown; a perfect launch, wheelspin or a false start sets the tone for the run.
@@ -42,8 +40,4 @@ corners, more often at the easier levels.
 
 ## How it's built
 
-It's Unity 6 with C#, around fifty scripts kept small and separate: the
-gearbox, the RPM model, shift evaluation, scoring, difficulty, corner events
-and the AI rival each live on their own. That separation is what made it
-testable. The game logic is covered by 110 edit-mode tests, so tuning a number
-like the size of the green zone doesn't quietly break the scoring.
+Unity 6 and C#, with the game logic covered by 110 automated tests.

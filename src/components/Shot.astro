@@ -43,7 +43,7 @@ const {
 } = Astro.props;
 
 const widths = [480, 800, 1200];
-const sizes = "(max-width: 900px) 100vw, 65ch";
+const sizes = "(max-width: 860px) 100vw, 40rem";
 const dark = "(prefers-color-scheme: dark)";
 
 const videos = import.meta.glob<string>("../assets/projects/*.mp4", {
@@ -97,7 +97,7 @@ const imageDark =
             )}
             <source src={videoUrl} type="video/mp4" />
           </video>
-          <button type="button" class="mono toggle" hidden>
+          <button type="button" class="mono toggle no-select" hidden>
             play
           </button>
         </>
@@ -122,7 +122,7 @@ const imageDark =
           />
         </picture>
       ) : (
-        <span class="mono ph" aria-hidden="true">
+        <span class="mono ph no-select" aria-hidden="true">
           screenshot
         </span>
       )
@@ -155,11 +155,89 @@ const imageDark =
   });
 
   function label(video: HTMLVideoElement, button: HTMLButtonElement) {
-    button.textContent = video.paused ? "play" : "pause";
-    button.setAttribute("aria-label", video.paused ? "Play video" : "Pause video");
+    const ro = document.documentElement.lang === "ro";
+    button.textContent = video.paused ? "play" : ro ? "pauză" : "pause";
+    button.setAttribute(
+      "aria-label",
+      video.paused
+        ? ro ? "Pornește video" : "Play video"
+        : ro ? "Oprește video" : "Pause video",
+    );
+  }
+
+  /* Screenshots resolve out of coarse pixels the first time they come into
+     view: a mosaic over the image, refined in five steps, then gone. Images
+     are decoded before the page shows (Base.astro), so the mosaic is drawn
+     before anyone sees the sharp version. Nothing of it under reduced
+     motion, and with JavaScript off the images are simply there. */
+  const BLOCKS = [36, 20, 11, 6, 3];
+  let pixelObserver: IntersectionObserver | undefined;
+
+  function mosaic(img: HTMLImageElement, canvas: HTMLCanvasElement, block: number) {
+    const w = canvas.width;
+    const h = canvas.height;
+    const sw = Math.max(1, Math.ceil(w / block));
+    const sh = Math.max(1, Math.ceil(h / block));
+    const small = document.createElement("canvas");
+    small.width = sw;
+    small.height = sh;
+    small.getContext("2d")!.drawImage(img, 0, 0, sw, sh);
+    const g = canvas.getContext("2d")!;
+    g.imageSmoothingEnabled = false;
+    g.clearRect(0, 0, w, h);
+    g.drawImage(small, 0, 0, sw, sh, 0, 0, sw * block, sh * block);
+  }
+
+  function resolve(canvas: HTMLCanvasElement, img: HTMLImageElement) {
+    let k = 1;
+    const step = () => {
+      if (k >= BLOCKS.length) {
+        canvas.classList.add("done");
+        setTimeout(() => canvas.remove(), 300);
+        return;
+      }
+      mosaic(img, canvas, BLOCKS[k++]);
+      setTimeout(step, 70);
+    };
+    setTimeout(step, 70);
+  }
+
+  function pixelate() {
+    pixelObserver?.disconnect();
+    if (still.matches) return;
+    const pairs = new Map<Element, [HTMLCanvasElement, HTMLImageElement]>();
+    pixelObserver = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          const pair = pairs.get(target);
+          if (!isIntersecting || !pair) continue;
+          pixelObserver?.unobserve(target);
+          resolve(...pair);
+        }
+      },
+      { threshold: 0.3 },
+    );
+    for (const img of document.querySelectorAll<HTMLImageElement>(".frame img")) {
+      if (!img.complete || !img.naturalWidth || img.clientWidth < 40) continue;
+      const canvas = document.createElement("canvas");
+      canvas.className = "pixels";
+      canvas.setAttribute("aria-hidden", "true");
+      canvas.width = img.clientWidth;
+      canvas.height = img.clientHeight;
+      try {
+        mosaic(img, canvas, BLOCKS[0]);
+      } catch {
+        continue;
+      }
+      const frame = img.closest(".frame")!;
+      frame.appendChild(canvas);
+      pairs.set(frame, [canvas, img]);
+      pixelObserver.observe(frame);
+    }
   }
 
   document.addEventListener("astro:page-load", () => {
+    pixelate();
     observer?.disconnect();
     observer = new IntersectionObserver(
       (entries) => {
@@ -271,5 +349,18 @@ const imageDark =
 
   figcaption {
     margin-top: 0.625rem;
+  }
+
+  .frame :global(.pixels) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    transition: opacity 0.3s ease;
+  }
+
+  .frame :global(.pixels.done) {
+    opacity: 0;
   }
 </style>

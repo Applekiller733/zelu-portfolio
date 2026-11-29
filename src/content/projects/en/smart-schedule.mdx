@@ -1,14 +1,12 @@
 ---
 title: Smart Schedule
 description: The UBB Computer Science timetable, scraped from the faculty site and turned into a personal calendar that updates itself when the schedule changes.
-group: Products
-order: 3
+group: products
+order: 2
 years: "2025–present"
 role: Backend lead, team of eight
 status: In use by UBB students, handed on to younger teams
 tech: TypeScript · Node.js · Express · MongoDB · Flutter
-featured: true
-homeOrder: 4
 links:
   - label: source
     href: https://github.com/proiect-colectiv-832/smart-schedule-ubb
@@ -43,15 +41,6 @@ students whose semester ends early, and the holidays, all with tests.
 
 The Flutter app, the notifications and the CI pipelines came from teammates.
 Eight of us contributed in total.
-
-## How it works
-
-The backend is Node.js and TypeScript on Express. It scrapes the faculty's
-timetable pages and academic calendar, parses them into structured data, and
-caches the result, with an endpoint to refresh it on demand. Each student's
-timetable is stored in MongoDB and rendered into a personal iCalendar feed that
-calendar apps subscribe to. A scheduled job runs every morning at six, diffs the
-fresh timetables against what students saved, and updates whatever changed.
 
 ## Where it stands
 

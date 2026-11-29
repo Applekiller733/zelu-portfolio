@@ -1,10 +1,10 @@
 ---
 title: Fisko
 description: Reads invoices and receipts with AI and turns a month of paperwork into one file an accountant imports straight into SAGA or WinMENTOR.
-group: Products
+group: products
 order: 1
-years: "2026–present"
-role: Co-built with Robert Beres
+years: "2026"
+role: Built as a team of two
 status: Live at fisko.ro
 tech: TypeScript · React · Gemini · Python · OpenCV · AWS Lambda · Terraform
 featured: true
@@ -13,9 +13,9 @@ links:
   - label: fisko.ro
     href: https://fisko.ro/en
 shots:
-  - src: ../../assets/projects/fisko-landing.png
+  - src: ../../../assets/projects/fisko-landing.png
     alt: The Fisko landing page, headed "Turn 400 receipts a month into 2 seconds, straight into SAGA or WinMENTOR", above a demo card showing extracted fields from a receipt.
-    caption: The landing page at fisko.ro, which I built, in English.
+    caption: Fisko's landing page, in English.
 features:
   - title: Reads the documents for you
     body: Upload a batch of invoices, fiscal receipts and purchase slips as PDFs or photos. The model pulls out the supplier, its tax ID, the document number, dates, net amount, VAT and total, and suggests an expense account with a confidence score.
@@ -31,45 +31,22 @@ features:
     body: The batch in progress is saved as you work, so a closed tab or a crashed browser doesn't cost an afternoon of corrections.
 ---
 
-Fisko is a product I build with Robert Beres. It is for Romanian accountants,
-who still spend a large part of every month typing receipts and invoices into
-their accounting software by hand.
+Fisko is for Romanian accountants, who still spend a large part of every month
+typing receipts and invoices into their accounting software by hand. We built
+it as a team of two.
 
 The software most small firms here run on is SAGA or WinMENTOR. Fisko sits in
 front of it. The accountant drops in a month of documents, the AI reads them,
 the accountant checks each one, and Fisko writes a single import file. Nothing
 is retyped.
 
-## Who did what
+## How it's built
 
-We split it cleanly. I built the application: the review screen, the receipt
-detection and cropping, the extraction prompts and schema, and the SAGA,
-WinMENTOR and CSV exports, plus the bilingual landing page. Robert built the
-platform under it: the AWS infrastructure in Terraform, CI/CD, sign-in and
-usage quotas, Stripe billing, and the account area for exporting or deleting
-your data.
-
-## How it works
-
-The extraction runs on AWS Lambda and asks Gemini for a strict JSON schema
-rather than free text, at a low temperature, so every document comes back with
-the same sixteen fields or not at all. The prompt is written as a Romanian
-accountant working from the national chart of accounts, and when it isn't sure
-of an expense account it falls back to the suspense account instead of
-guessing.
-
-Receipt detection is classical computer vision, not a model: a Python service
-on Lambda runs OpenCV edge detection at several sensitivities, keeps the shapes
-that look like receipts, and merges the overlaps.
-
-The exports were the part that needed the most care. An import file that SAGA
-or WinMENTOR rejects is worse than no file at all, so each format follows the
-vendor's documented structure, escapes every special character, and never
-leaves a numeric field empty. The WinMENTOR format was checked against a real
-installation.
+We built it serverless on AWS, with the infrastructure in Terraform. Every
+document comes back from the AI with the same structured fields, receipts are
+found in photos with OpenCV, and each export follows the format SAGA and
+WinMENTOR document, checked against a real WinMENTOR installation.
 
 ## Where it stands
 
-Fisko is live at fisko.ro, with a free trial of five documents and monthly
-plans. It is early. There are no customer numbers to quote yet, and suggestions
-tailored to each client's own history are the next thing to build.
+Live at [fisko.ro](https://fisko.ro/en), with a free trial of five documents and monthly plans.

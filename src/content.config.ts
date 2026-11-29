@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { projectGroupKeys } from "./i18n/ui";
 
 const writing = defineCollection({
 	loader: glob({ base: "./src/content/writing", pattern: "**/*.{md,mdx}" }),
@@ -12,20 +13,19 @@ const writing = defineCollection({
 	}),
 });
 
-/* The rail's groups, ordered as listed here. */
-export const projectGroups = ["Products", "Research"] as const;
-
+/* One file per project per language: en/<slug>.mdx and ro/<slug>.mdx, so an
+   entry's id is "en/<slug>". Groups list in the order of projectGroupKeys. */
 const projects = defineCollection({
-	loader: glob({ base: "./src/content/projects", pattern: "**/*.{md,mdx}" }),
+	loader: glob({ base: "./src/content/projects", pattern: "{en,ro}/*.{md,mdx}" }),
 	/* `image()` needs the schema as a function. It resolves each `src` at build
 	   time, giving Shot the real dimensions and turning a bad path into a build
 	   error rather than a 404. */
 	schema: ({ image }) =>
 		z.object({
 			title: z.string(),
-			/* One line: the meta description, and the rail's sub-label. */
+			/* One line: the meta description, and the list's sub-label. */
 			description: z.string(),
-			group: z.enum(projectGroups),
+			group: z.enum(projectGroupKeys),
 			/* Rank within the group; ties fall back to title. */
 			order: z.number(),
 			years: z.string(),

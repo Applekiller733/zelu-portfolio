@@ -4,19 +4,24 @@ import { Font } from "astro:assets";
 import "lenis/dist/lenis.css";
 import "../styles/global.css";
 import { site } from "../data/site";
+import { langs, localePath, ogLocale, splitPath, type Lang } from "../i18n/ui";
 import CustomCursor from "../components/CustomCursor.astro";
 
 interface Props {
+	lang: Lang;
 	title?: string;
 	description?: string;
-	wide?: boolean;
-	router?: boolean;
+	/* Whether the page exists in the other language. The 404 page doesn't. */
+	translated?: boolean;
+	/* The home page opens with the name written in glyphs (src/scripts/glyphs). */
+	intro?: boolean;
 }
 
-const { title, wide = false, router = false } = Astro.props;
-const description = Astro.props.description ?? site.description;
+const { lang, title, translated = true, intro = false } = Astro.props;
+const description = Astro.props.description ?? site.description[lang];
 const pageTitle = title ? `${title} — ${site.name}` : `${site.name} | ${site.role}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const { path } = splitPath(Astro.url.pathname);
 
 const feed = new URL("/rss.xml", Astro.site);
 ---
@@ -28,7 +33,7 @@ const feed = new URL("/rss.xml", Astro.site);
     flash. Instead the swap is instant and the entrance is the transition,
     so client navigations and hard loads look the same. */
 }
-<html lang="en" transition:animate="none">
+<html lang={lang} data-intro={intro ? "" : undefined} transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="color-scheme" content="light dark" />
@@ -49,6 +54,25 @@ const feed = new URL("/rss.xml", Astro.site);
         root.dataset.loading = "";
 
         const reveal = () => delete root.dataset.loading;
+
+        /* The glyph intro plays once per visit, and never under reduced
+           motion. When it plays, it takes over the reveal and lifts the
+           hold itself at the moment the name dissolves; the timeout is the
+           net in case its script never runs. */
+        let seen = false;
+        try {
+          seen = !!sessionStorage.getItem("intro");
+        } catch {}
+        // ?intro replays it, for checking.
+        if (new URLSearchParams(location.search).has("intro")) seen = false;
+        if (seen || matchMedia("(prefers-reduced-motion: reduce)").matches)
+          delete root.dataset.intro;
+        const ready = () => {
+          root.dataset.ready = "";
+          document.dispatchEvent(new Event("page:ready"));
+          if ("intro" in root.dataset) setTimeout(reveal, 6000);
+          else reveal();
+        };
 
         const domReady = new Promise((done) => {
           if (document.readyState !== "loading") done();
@@ -101,12 +125,31 @@ const feed = new URL("/rss.xml", Astro.site);
         });
 
         /* Both handlers: a rejection here should still show the page. */
-        Promise.all([mediaLoaded, fontsLoaded]).then(reveal, reveal);
+        Promise.all([mediaLoaded, fontsLoaded]).then(ready, ready);
       })();
     </script>
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {
+      translated &&
+        langs.map((l) => (
+          <link
+            rel="alternate"
+            hreflang={l}
+            href={new URL(localePath(l, path), Astro.site)}
+          />
+        ))
+    }
+    {
+      translated && (
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={new URL(localePath("en", path), Astro.site)}
+        />
+      )
+    }
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link
       rel="alternate"
@@ -118,12 +161,12 @@ const feed = new URL("/rss.xml", Astro.site);
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={ogLocale[lang]} />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:site" content={`@${site.xHandle}`} />
     <meta name="twitter:creator" content={`@${site.xHandle}`} />
     <meta name="generator" content={Astro.generator} />
-    {router && <ClientRouter />}
+    <ClientRouter />
   </head>
   <body>
     <script>
@@ -164,32 +207,6 @@ const feed = new URL("/rss.xml", Astro.site);
       }
     </script>
     <script>
-      /* The rail/timeline and the back-link row enter in the real DOM, not
-         as view-transition pseudo-elements: a pseudo animation holds the
-         transition open for its whole run, and while it is open the page
-         renders through the snapshot tree — the entrance stagger visibly
-         hitches. So every group is de-animated in global.css and this marks
-         the freshly arrived elements `entering` instead. Entry means the
-         outgoing page had no counterpart; the class is stripped before the
-         next swap so re-inserting a persisted node never replays the fade. */
-      const persistKeys = () =>
-        new Set(
-          [...document.querySelectorAll("[data-astro-transition-persist]")].map(
-            (el) => el.getAttribute("data-astro-transition-persist"),
-          ),
-        );
-
-      let hadNav = true;
-      let hadAsides = persistKeys();
-
-      document.addEventListener("astro:before-swap", () => {
-        hadNav = !!document.querySelector(".nav");
-        hadAsides = persistKeys();
-        document
-          .querySelectorAll(".entering")
-          .forEach((el) => el.classList.remove("entering"));
-      });
-
       /* The router's side of the hold in <head>: fetch the next page, then
          decode its images and posters before swapping it in, so a client-side
          navigation fades in whole too. The incoming document is detached and
@@ -209,6 +226,11 @@ const feed = new URL("/rss.xml", Astro.site);
         event.loader = async () => {
           await load();
           const next = event.newDocument;
+          /* Marks the page as arrived by client navigation. The identity
+             column is the same on every page, so global.css keeps it still
+             instead of replaying its entrance. Astro copies <html>'s
+             attributes over from the incoming page during the swap. */
+          next.documentElement.dataset.nav = "";
           const dark = matchMedia("(prefers-color-scheme: dark)").matches;
           for (const video of next.querySelectorAll<HTMLVideoElement>(
             "video[data-poster]",
@@ -237,21 +259,8 @@ const feed = new URL("/rss.xml", Astro.site);
         };
       });
 
-      document.addEventListener("astro:after-swap", () => {
-        if (!hadNav) document.querySelector(".nav")?.classList.add("entering");
-        document
-          .querySelectorAll("[data-astro-transition-persist]")
-          .forEach((el) => {
-            if (
-              !hadAsides.has(el.getAttribute("data-astro-transition-persist"))
-            )
-              el.classList.add("entering");
-          });
-      });
     </script>
     <CustomCursor />
-    <main class:list={[{ wide }]}>
-      <slot />
-    </main>
+    <slot />
   </body>
 </html>

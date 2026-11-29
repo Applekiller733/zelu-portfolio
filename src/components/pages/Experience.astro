@@ -1,0 +1,130 @@
+---
+/* Where I've worked, then where I've studied, newest first: the organisation,
+   role and dates on the left, a line about it on the right. Then the languages
+   I speak, on the same grid. The rows come from src/data/site.ts, the one place
+   an employer may be named. */
+import Shell from "../Shell.astro";
+import Rich from "../Rich.astro";
+import { site } from "../../data/site";
+import { ui, type Lang } from "../../i18n/ui";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const parts = [
+	{ id: "work", label: t.work, rows: site.experience[lang] },
+	{ id: "education", label: t.education, rows: site.education[lang] },
+];
+---
+
+<Shell
+  {lang}
+  section="experience"
+  title={t.experienceTitle}
+  description={t.experienceDescription}
+>
+  <h1 class="visually-hidden">{t.experienceTitle}</h1>
+  {
+    parts.map((part, p) => (
+      <section class="s" style={`--i: ${p + 1}`} aria-labelledby={part.id}>
+        <h2 id={part.id} class="label">
+          {part.label}
+        </h2>
+        <ol class="xp" role="list">
+          {part.rows.map((row) => (
+            <li>
+              <div class="where">
+                <h3>{row.org}</h3>
+                <p class="mono">{row.role}</p>
+                <p class="mono">{row.when}</p>
+              </div>
+              <p class="what">
+                <Rich parts={row.body} />
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+  <section class="s" style={`--i: ${parts.length + 1}`} aria-labelledby="languages">
+    <h2 id="languages" class="label">{t.languages}</h2>
+    <dl class="langs">
+      {
+        site.languages[lang].map((row) => (
+          <div>
+            <dt>{row.name}</dt>
+            <dd>{row.level}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+</Shell>
+
+<style>
+  section + section {
+    margin-top: 3rem;
+  }
+
+  .xp {
+    list-style: none;
+    padding: 0;
+    margin-top: 0.875rem;
+  }
+
+  .xp li,
+  .langs div {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 0.5rem 2rem;
+  }
+
+  .xp li + li {
+    margin-top: 1.75rem;
+  }
+
+  h3,
+  dt {
+    font-weight: 600;
+  }
+
+  .where .mono {
+    font-size: 0.75rem;
+    line-height: 1.6;
+  }
+
+  .what,
+  dd {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+  }
+
+  .langs {
+    margin: 0.875rem 0 0;
+  }
+
+  .langs div + div {
+    margin-top: 0.5rem;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  @media (max-width: 560px) {
+    .xp li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Short enough to stay side by side on a phone. */
+    .langs div {
+      grid-template-columns: 7rem minmax(0, 1fr);
+      gap: 0 1rem;
+    }
+  }
+</style>

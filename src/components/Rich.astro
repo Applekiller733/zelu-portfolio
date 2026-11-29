@@ -1,0 +1,26 @@
+---
+/* A run of text with inline links, as written in src/data/site.ts. */
+import type { Rich } from "../data/site";
+
+interface Props {
+	parts: Rich;
+}
+
+const { parts } = Astro.props;
+---
+
+{
+  parts.map((part) => {
+    if (typeof part === "string") return part;
+    const external = part.href.startsWith("http");
+    return (
+      <a
+        href={part.href}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener" : undefined}
+      >
+        {part.text}
+      </a>
+    );
+  })
+}

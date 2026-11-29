@@ -1,0 +1,185 @@
+---
+/* What I'm doing now, as a process list. The rows and notes live in
+   src/data/site.ts; bump `nowUpdated` with them. */
+import Shell from "../Shell.astro";
+import Rich from "../Rich.astro";
+import { site } from "../../data/site";
+import { dateFmt, ui, type Lang } from "../../i18n/ui";
+
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const now = site.now[lang];
+---
+
+<Shell {lang} section="now" title={t.nowTitle} description={t.nowDescription}>
+  <h1 class="visually-hidden">{t.nowTitle}</h1>
+  <p class="prompt mono s no-select" style="--i: 1" aria-hidden="true">
+    <span class="sigil">$</span> ps --user horatiu
+  </p>
+  <div class="s" style="--i: 2">
+    <table class="ps mono">
+      <thead class="no-select">
+        <tr>
+          <th scope="col">{t.nowColumns.pid}</th>
+          <th scope="col">{t.nowColumns.job}</th>
+          <th scope="col">{t.nowColumns.state}</th>
+          <th scope="col">{t.nowColumns.since}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          now.rows.map((row, i) => (
+            <tr>
+              <td class="pid">{String(i + 1).padStart(3, "0")}</td>
+              <td class="job">
+                <Rich parts={row.job} />
+              </td>
+              <td class:list={["state", row.state]}>
+                <span class="mark" aria-hidden="true" />
+                {t.states[row.state]}
+              </td>
+              <td class="since">{row.since}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <div class="notes s" style="--i: 3">
+    {now.notes.map((note) => <p>{note}</p>)}
+  </div>
+  <p class="updated mono s" style="--i: 4">
+    {t.updated}
+    <time datetime={site.nowUpdated.toISOString().slice(0, 10)}>
+      {dateFmt(lang).format(site.nowUpdated)}
+    </time>
+  </p>
+</Shell>
+
+<style>
+  .prompt {
+    color: var(--muted);
+  }
+
+  .sigil {
+    color: var(--accent);
+  }
+
+  .ps {
+    width: 100%;
+    margin-top: 1rem;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+    color: var(--text);
+  }
+
+  th {
+    text-align: left;
+    font-weight: 400;
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    padding: 0 0.75rem 0.5rem 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  td {
+    padding: 0.5rem 0.75rem 0.5rem 0;
+    vertical-align: baseline;
+    border-bottom: 1px dashed var(--hairline);
+  }
+
+  .pid,
+  .since {
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .job a {
+    color: var(--text);
+  }
+
+  .state {
+    white-space: nowrap;
+  }
+
+  /* A square for each state: lit, blinking like a cursor, or out. */
+  .mark {
+    display: inline-block;
+    width: 0.4375rem;
+    height: 0.4375rem;
+    margin-right: 0.4375rem;
+    background: var(--muted);
+    opacity: 0.5;
+  }
+
+  .running .mark {
+    background: var(--accent);
+    opacity: 1;
+  }
+
+  .wip .mark {
+    background: var(--text);
+    opacity: 1;
+    animation: blink 1.1s steps(1, end) infinite;
+  }
+
+  .idle,
+  .throttled {
+    color: var(--muted);
+  }
+
+  .throttled .mark {
+    background: transparent;
+    outline: 1px solid var(--muted);
+    outline-offset: -1px;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  .notes {
+    margin-top: 1.75rem;
+  }
+
+  .notes p {
+    color: var(--muted);
+  }
+
+  .notes p + p {
+    margin-top: 0.75rem;
+  }
+
+  .updated {
+    margin-top: 1.75rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  @media (max-width: 480px) {
+    .ps {
+      font-size: 0.75rem;
+    }
+
+    .pid {
+      display: none;
+    }
+
+    th:first-child {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wip .mark {
+      animation: none;
+    }
+  }
+</style>

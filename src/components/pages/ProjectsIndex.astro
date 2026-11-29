@@ -1,77 +1,49 @@
 ---
-import Base from "../../layouts/Base.astro";
-import PassionPattern from "../PassionPattern.astro";
-import PageNav from "../PageNav.astro";
-import Rail from "../Rail.astro";
-import { getProjectRail } from "../../data/projects";
+/* Every project, by group: client work first, then products, concepts and
+   research. Each one opens its own page. */
+import Shell from "../Shell.astro";
+import { getProjectGroups, projectPath } from "../../data/projects";
+import { ui, type Lang } from "../../i18n/ui";
 
-const groups = await getProjectRail();
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const groups = await getProjectGroups(lang);
 ---
 
-<Base
-  title="Projects"
-  description="Projects by Horațiu-Gabriel Maier: products people use, from an accounting tool to a university schedule app, and research on cryptographic image watermarking."
-  wide
-  router
+<Shell
+  {lang}
+  section="projects"
+  title={t.projectsTitle}
+  description={t.projectsDescription}
 >
-  <PageNav href="/" label="← home" />
+  <h1 class="visually-hidden">{t.projectsTitle}</h1>
   {
-    groups.length > 0 ? (
-      <div class="layout">
-        <aside transition:name="rail" transition:persist="rail">
-          <Rail groups={groups} label="All projects" />
-        </aside>
-        <div class="blurb s" style="--i: 1">
-          <h1>Projects</h1>
-          <p>
-            Things I've built, and what each one actually does. Pick one from
-            the rail to read about it.
-          </p>
-          <p>
-            They fall into two kinds. <strong>Products</strong> are things
-            people use or play: a tool for accountants that is live today, a
-            game, and an app students rely on for their timetable.{" "}
-            <strong>Research</strong> is the academic work, starting with my
-            bachelor's thesis on hiding cryptographic signatures inside images.
-          </p>
-        </div>
-      </div>
-    ) : (
-      <p class="empty s" style="--i: 0">
-        Nothing here yet.
-      </p>
-    )
+    groups.map((g, i) => (
+      <section class="s" style={`--i: ${i + 1}`} aria-labelledby={`g-${g.key}`}>
+        <h2 id={`g-${g.key}`} class="label">
+          {g.name}
+        </h2>
+        <ul class="list" role="list">
+          {g.items.map((p) => (
+            <li>
+              <p class="head">
+                <a href={projectPath(lang, p.slug)}>{p.data.title}</a>
+              </p>
+              <p class="sub">{p.data.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
   }
-  <PassionPattern wide />
-</Base>
+</Shell>
 
 <style>
-  .layout {
-    display: grid;
-    grid-template-columns: 15rem minmax(0, 65ch);
-    gap: 3.5rem;
-    align-items: start;
-  }
-
-  .blurb p {
-    margin-top: 0.875rem;
-    color: var(--muted);
-  }
-
-  .empty {
-    color: var(--muted);
-  }
-
-  @media (max-width: 900px) {
-    .layout {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 2.5rem;
-    }
-
-    /* The aside is transition:persist, so select it through the fresh
-       .layout parent — it carries the previous page's scope after navigation. */
-    .layout > :global(aside) {
-      order: 2;
-    }
+  section + section {
+    margin-top: 2.5rem;
   }
 </style>

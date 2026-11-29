@@ -1,25 +1,23 @@
 ---
 title: TRACE
 description: Hides an RSA-2048 signature inside an image, invisibly, and later proves whether that image was changed. My bachelor's thesis.
-group: Research
+group: research
 order: 1
 years: "2025–2026"
 role: Bachelor's thesis, built alone
 status: Thesis, Babeș-Bolyai University, 2026
 tech: Python · Flask · PyWavelets · OpenCV · NumPy · React · TypeScript
-featured: true
-homeOrder: 1
 links:
   - label: source
     href: https://github.com/Horacious7/digital_watermarking_project
 shots:
-  - src: ../../assets/projects/trace-embed.png
+  - src: ../../../assets/projects/trace-embed.png
     alt: The TRACE embed screen with a key pair loaded and a sunset landscape image selected for signing.
     caption: Signing an image. The key pair is loaded for this session only, and the image is ready to embed.
-  - src: ../../assets/projects/trace-verify-valid.png
+  - src: ../../../assets/projects/trace-verify-valid.png
     alt: The verify screen showing Signature Valid, the extracted message, a 256-byte signature and an auto-detected 8 by 8 block size.
     caption: Verifying the signed copy. The message comes back out, the signature checks, and the block size is detected on its own.
-  - src: ../../assets/projects/trace-verify-tampered.png
+  - src: ../../../assets/projects/trace-verify-tampered.png
     alt: The same image with a small second sun painted into the sky, and the verify screen showing Signature Invalid.
     caption: The same image after a small edit, a second sun painted into the sky. The message still reads, but the signature no longer matches.
 features:
@@ -37,7 +35,7 @@ features:
     body: There is no database. Uploaded images are written to temporary files that are deleted after each response, and keys are never stored.
 ---
 
-import TraceChart from "../../components/TraceChart.astro";
+import TraceChart from "../../../components/TraceChart.astro";
 
 TRACE is my bachelor's thesis at Babeș-Bolyai University, supervised by
 Prof. dr. Septimiu Crivei. The question behind it: if an image is going to be
@@ -52,17 +50,10 @@ your public key can later read it back out and check it against the pixels.
 
 ## How it works
 
-The image's blue channel goes through a one-level Haar wavelet transform. The
-low-frequency part that comes out is split into small blocks, each block goes
-through a discrete cosine transform, and one bit of the payload is written into
-a mid-frequency coefficient of each block. Mid-frequency is the compromise: low
-frequencies would show, high frequencies are the first thing compression
-throws away.
-
-The payload carries a small header with the block size, the signature length,
-the 256-byte RSA-PSS signature itself, the message, and a terminator. Because
-the block size is in the header, verifying needs nothing but the image and the
-public key.
+The signature goes into the image's frequency domain, through a wavelet
+transform and then a cosine transform on small blocks, at frequencies the eye
+doesn't notice and that survive being copied. A small header travels with it,
+so verifying needs nothing but the image and the public key.
 
 ## What I found
 
