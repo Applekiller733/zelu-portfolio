@@ -113,11 +113,11 @@ export const site = {
 				],
 			},
 			{
-				org: "SAP Romania",
+				org: "SAP",
 				role: "Deployment Lead",
 				when: "Feb – Aug 2025",
 				body: [
-					"Before that I was a Deployment Lead at SAP Romania (Feb–Aug 2025), delivering SAP Ariba Sourcing implementations, with Groovy scripting in SAP Cloud Integration, in an international team spread across four countries.",
+					"I worked at SAP itself, the company that makes the software, not at a partner implementing it. As a Deployment Lead I delivered SAP Ariba Sourcing implementations, with Groovy scripting in SAP Cloud Integration, in an international team spread across four countries.",
 				],
 			},
 		],
@@ -155,11 +155,11 @@ export const site = {
 				],
 			},
 			{
-				org: "SAP Romania",
+				org: "SAP",
 				role: "Deployment Lead",
 				when: "feb. – aug. 2025",
 				body: [
-					"Înainte am fost Deployment Lead la SAP Romania (feb.–aug. 2025), unde am livrat implementări SAP Ariba Sourcing, cu scripturi Groovy în SAP Cloud Integration, într-o echipă internațională din patru țări.",
+					"Am lucrat chiar la SAP, compania care face software-ul, nu la un partener care îl implementează. Ca Deployment Lead am livrat implementări SAP Ariba Sourcing, cu scripturi Groovy în SAP Cloud Integration, într-o echipă internațională din patru țări.",
 				],
 			},
 		],
