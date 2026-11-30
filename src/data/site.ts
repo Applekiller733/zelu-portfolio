@@ -114,7 +114,7 @@ export const site = {
 			},
 			{
 				org: "SAP",
-				role: "Deployment Lead",
+				role: "Deployment Lead · Cluj-Napoca",
 				when: "Feb – Aug 2025",
 				body: [
 					"I delivered SAP Ariba Sourcing implementations for SAP's customers, with Groovy scripting in SAP Cloud Integration, in an international team spread across four countries.",
@@ -156,7 +156,7 @@ export const site = {
 			},
 			{
 				org: "SAP",
-				role: "Deployment Lead",
+				role: "Deployment Lead · Cluj-Napoca",
 				when: "feb. – aug. 2025",
 				body: [
 					"Am livrat implementări SAP Ariba Sourcing pentru clienții SAP, cu scripturi Groovy în SAP Cloud Integration, într-o echipă internațională din patru țări.",
