@@ -29,49 +29,45 @@ type NowRow = {
 };
 
 export const site = {
-	name: "Horațiu-Gabriel Maier",
-	/* The free Vercel URL until maierhoratiu.dev is registered. Change it here
-	   and in astro.config.mjs. */
-	url: "https://horatiu-portfolio.vercel.app",
-	role: "Data engineer & software developer",
+	name: "Popa Zelu Andrei",
+	/* The Vercel URL this repo deploys to. Change it here and in
+	   astro.config.mjs; the portfolio's public home is kaivo.ro/zelu/. */
+	url: "https://zelu-portfolio.vercel.app",
+	role: "QA automation engineer & software developer",
 	description: {
-		en: "Horațiu-Gabriel Maier is a data engineer in Cluj-Napoca, Romania, building data pipelines, client sites, and the products and tools around them.",
-		ro: "Horațiu-Gabriel Maier este data engineer în Cluj-Napoca și construiește pipeline-uri de date, site-uri pentru clienți și produsele și uneltele din jurul lor.",
+		en: "Popa Zelu Andrei is a QA automation engineer and software developer in Cluj-Napoca, Romania, building sites and full-stack apps for clients, and renders and models in Blender.",
+		ro: "Popa Zelu Andrei este QA automation engineer și software developer în Cluj-Napoca și construiește site-uri și aplicații full-stack pentru clienți, plus randări și modele în Blender.",
 	} satisfies Record<Lang, string>,
 	openToWork: true,
-	xHandle: "horacious7",
 	links: [
-		{ label: "X", href: "https://x.com/horacious7" },
-		{ label: "GitHub", href: "https://github.com/Horacious7" },
+		{ label: "GitHub", href: "https://github.com/Applekiller733" },
 		{
 			label: "LinkedIn",
-			href: "https://www.linkedin.com/in/hora%C8%9Biu-gabriel-maier-514417313/",
+			href: "https://www.linkedin.com/in/zelu-andrei-popa-b88b95331/",
 		},
-		{ label: "Email", href: "mailto:maierhoratiu7@gmail.com" },
+		{ label: "Email", href: "mailto:zelu2728@gmail.com" },
 		...(showCV
-			? [{ label: "CV", href: "/Horatiu-Gabriel-Maier-CV.pdf", newTab: true }]
+			? [{ label: "CV", href: "/Popa-Zelu-Andrei-CV.pdf", newTab: true }]
 			: []),
 	] satisfies SiteLink[],
 
 	/* The home page, beside the name. */
 	about: {
 		en: [
-			["I build data pipelines, and the products and tools around them."],
+			["I build sites and full-stack apps, and renders and models in Blender."],
 			[
-				"Since April 2026 I've been a data engineer at Porsche Engineering in Cluj. Outside it I build sites for clients and products of my own, and I'm doing an MSc in High Performance Computing and Big Data at ",
+				"Since November 2026 I've been a QA automation engineer at Porsche Engineering in Cluj. Outside it I build sites for clients, and I'm doing an MSc in Data Science at ",
 				{ text: "Babeș-Bolyai University", href: "https://www.cs.ubbcluj.ro/" },
 				".",
 			],
-			["Away from a keyboard: philosophy, history and the gym."],
 		],
 		ro: [
-			["Construiesc pipeline-uri de date și produsele și uneltele din jurul lor."],
+			["Construiesc site-uri și aplicații full-stack, plus randări și modele în Blender."],
 			[
-				"Din aprilie 2026 sunt data engineer la Porsche Engineering în Cluj. În afara jobului fac site-uri pentru clienți și produse proprii, și urmez un master în High Performance Computing and Big Data la ",
+				"Din noiembrie 2026 sunt QA automation engineer la Porsche Engineering în Cluj. În afara jobului fac site-uri pentru clienți și urmez un master în Data Science la ",
 				{ text: "Universitatea Babeș-Bolyai", href: "https://www.cs.ubbcluj.ro/" },
 				".",
 			],
-			["Departe de tastatură: filozofie, istorie și sala."],
 		],
 	} satisfies Record<Lang, Rich[]>,
 
@@ -82,84 +78,48 @@ export const site = {
 		en: [
 			{
 				org: "Porsche Engineering",
-				role: "Data engineer · Cluj-Napoca",
-				when: "Apr 2026 – present",
+				role: "QA automation engineer · Cluj-Napoca",
+				when: "Nov 2026 – present",
 				body: [
-					"I'm a data engineer at Porsche Engineering in Cluj, working on data and automation. I build Databricks and PySpark pipelines and small dashboards, and Power Platform apps and flows, including AI models trained and deployed from the platform. I'm my team's AI enabler, bringing AI tools into its day-to-day work. I work with clients every day, international clients included, on technical consulting, and I represent Romania in the company's student organisation.",
+					"I build automated testing systems with AI, and I work on Power Platform apps and flows. I'm meticulous in my work and often catch problems before they reach clients. I also work directly with clients on technical consulting.",
 				],
 			},
 			{
 				org: "Freelance",
-				role: "Full-stack developer",
-				when: "Mar 2026 – present",
+				role: "Full-stack developer & designer · Cluj-Napoca",
+				when: "Jul 2026 – present",
 				body: [
-					"Sites for clients, built end to end and live: ",
-					{ text: "Lara Cons", href: "/projects/laracons/" },
-					", an accounting firm, and ",
-					{ text: "Aquora Spa", href: "/projects/aquora-spa/" },
-					", a hot tub maker, with a fully customisable 3D configurator.",
-				],
-			},
-			{
-				org: "Fisko",
-				role: "Co-builder",
-				when: "2026",
-				body: [
-					"An AI tool that turns a month of receipts into one import file for SAGA or WinMENTOR. We built it as a team of two, and it's live at ",
-					{ text: "fisko.ro", href: "https://fisko.ro/en" },
-					". ",
-					{ text: "More", href: "/projects/fisko/" },
-					".",
-				],
-			},
-			{
-				org: "SAP",
-				role: "Deployment Lead · Cluj-Napoca",
-				when: "Feb – Aug 2025",
-				body: [
-					"I delivered SAP Ariba Sourcing implementations for SAP's customers, with Groovy scripting in SAP Cloud Integration, in an international team spread across four countries.",
+					"Sites for clients, built from scratch and live: ",
+					{ text: "Bugy Adventures", href: "/projects/bugy-adventures/" },
+					", off-road tours in the Trascău Mountains, ",
+					{ text: "Nova Restaurant", href: "/projects/nova-restaurant/" },
+					", a restaurant in Alba Iulia, and ",
+					{ text: "CREATIV MCA", href: "/projects/creativ-mca/" },
+					", a marketing agency. Alongside them I helped create a brand identity and designed posters, business cards and folders, ready for print.",
 				],
 			},
 		],
 		ro: [
 			{
 				org: "Porsche Engineering",
-				role: "Data engineer · Cluj-Napoca",
-				when: "apr. 2026 – prezent",
+				role: "QA automation engineer · Cluj-Napoca",
+				when: "nov. 2026 – prezent",
 				body: [
-					"Sunt data engineer la Porsche Engineering în Cluj și lucrez pe date și automatizare. Construiesc pipeline-uri în Databricks și PySpark și dashboard-uri mici, plus aplicații și fluxuri în Power Platform, inclusiv modele AI antrenate și publicate din platformă. Sunt AI enabler-ul echipei și aduc unelte AI în munca ei de zi cu zi. Lucrez zi de zi cu clienții, inclusiv cu clienți din străinătate, pe consultanță tehnică, și reprezint România în organizația de studenți a companiei.",
+					"Construiesc sisteme de testare automată cu ajutorul AI și lucrez pe Power Platform, la aplicații și fluxuri. Sunt foarte meticulos în munca mea și adesea depistez probleme înainte să ajungă la clienți. Lucrez și direct cu clienții, pe consultanță tehnică.",
 				],
 			},
 			{
 				org: "Freelance",
-				role: "Full-stack developer",
-				when: "mar. 2026 – prezent",
+				role: "Full-stack developer & designer · Cluj-Napoca",
+				when: "iul. 2026 – prezent",
 				body: [
-					"Site-uri pentru clienți, construite cap-coadă și live: ",
-					{ text: "Lara Cons", href: "/ro/projects/laracons/" },
-					", o firmă de contabilitate, și ",
-					{ text: "Aquora Spa", href: "/ro/projects/aquora-spa/" },
-					", un producător de ciubere, cu un configurator 3D complet personalizabil.",
-				],
-			},
-			{
-				org: "Fisko",
-				role: "Co-autor",
-				when: "2026",
-				body: [
-					"O unealtă AI care transformă bonurile și facturile unei luni într-un singur fișier de import pentru SAGA sau WinMENTOR. Am construit-o în doi și e live pe ",
-					{ text: "fisko.ro", href: "https://fisko.ro/" },
-					". ",
-					{ text: "Detalii", href: "/ro/projects/fisko/" },
-					".",
-				],
-			},
-			{
-				org: "SAP",
-				role: "Deployment Lead · Cluj-Napoca",
-				when: "feb. – aug. 2025",
-				body: [
-					"Am livrat implementări SAP Ariba Sourcing pentru clienții SAP, cu scripturi Groovy în SAP Cloud Integration, într-o echipă internațională din patru țări.",
+					"Site-uri pentru clienți, construite de la zero și live: ",
+					{ text: "Bugy Adventures", href: "/ro/projects/bugy-adventures/" },
+					", ture off-road în Munții Trascău, ",
+					{ text: "Nova Restaurant", href: "/ro/projects/nova-restaurant/" },
+					", un restaurant din Alba Iulia, și ",
+					{ text: "CREATIV MCA", href: "/ro/projects/creativ-mca/" },
+					", o agenție de marketing. În paralel am ajutat la crearea unei identități de brand și am făcut design pentru postere, cărți de vizită și mape, gata de tipar.",
 				],
 			},
 		],
@@ -170,36 +130,36 @@ export const site = {
 		en: [
 			{
 				org: "Babeș-Bolyai University",
-				role: "MSc, High Performance Computing and Big Data",
+				role: "MSc, Data Science",
 				when: "2026 – 2028",
-				body: ["At the Faculty of Mathematics and Computer Science in Cluj, alongside my job."],
+				body: ["At the Faculty of Mathematics and Computer Science in Cluj, alongside my job and freelance work."],
 			},
 			{
 				org: "Babeș-Bolyai University",
-				role: "BSc, Mathematics and Computer Science",
+				role: "BSc, Computer Science",
 				when: "2023 – 2026",
 				body: [
 					"Bachelor's thesis: ",
-					{ text: "TRACE", href: "/projects/trace/" },
-					", invisible RSA-2048 signatures inside images, supervised by Prof. Septimiu Crivei.",
+					{ text: "Mesmer", href: "https://github.com/Applekiller733/Mesmer" },
+					", a full-stack app for personal use with a deterministic song recommendation system based on the tracks' acoustic qualities.",
 				],
 			},
 		],
 		ro: [
 			{
 				org: "Universitatea Babeș-Bolyai",
-				role: "Master, High Performance Computing and Big Data",
+				role: "Master, Data Science",
 				when: "2026 – 2028",
-				body: ["La Facultatea de Matematică și Informatică din Cluj, în paralel cu jobul."],
+				body: ["La Facultatea de Matematică și Informatică din Cluj, în paralel cu jobul și munca de freelance."],
 			},
 			{
 				org: "Universitatea Babeș-Bolyai",
-				role: "Licență, Matematică și Informatică",
+				role: "Licență, Informatică",
 				when: "2023 – 2026",
 				body: [
 					"Lucrarea de licență: ",
-					{ text: "TRACE", href: "/ro/projects/trace/" },
-					", semnături RSA-2048 invizibile în imagini, coordonată de Prof. dr. Septimiu Crivei.",
+					{ text: "Mesmer", href: "https://github.com/Applekiller733/Mesmer" },
+					", o aplicație full-stack pentru uz personal, cu un sistem determinist de recomandări de piese, bazat pe calitățile acustice ale pieselor.",
 				],
 			},
 		],
@@ -211,46 +171,42 @@ export const site = {
 		en: [
 			{ name: "Romanian", level: "Native" },
 			{ name: "English", level: "Fluent" },
-			{ name: "German", level: "A2, working toward B1" },
 		],
 		ro: [
 			{ name: "Română", level: "Nativă" },
 			{ name: "Engleză", level: "Fluentă" },
-			{ name: "Germană", level: "A2, în drum spre B1" },
 		],
 	} satisfies Record<Lang, LanguageRow[]>,
 
 	/* The Now page, written as a process list. Bump `nowUpdated` with it. */
-	nowUpdated: new Date("2026-11-29"),
+	nowUpdated: new Date("2026-12-03"),
 	now: {
 		en: {
 			rows: [
-				{ job: ["data engineering at Porsche Engineering"], state: "running", since: "Apr 2026" },
-				{ job: ["MSc, HPC and Big Data, Babeș-Bolyai"], state: "running", since: "2026–2028" },
-				{ job: [{ text: "aquoraspa.ro", href: "/projects/aquora-spa/" }], state: "running", since: "2026" },
-				{ job: [{ text: "laracons.ro", href: "/projects/laracons/" }], state: "running", since: "2026" },
-				{ job: [{ text: "fisko.ro", href: "/projects/fisko/" }], state: "idle", since: "2026" },
+				{ job: ["QA automation at Porsche Engineering"], state: "running", since: "Nov 2026" },
+				{ job: ["MSc, Data Science, Babeș-Bolyai"], state: "running", since: "2026–2028" },
+				{ job: [{ text: "bugyadventures.ro", href: "/projects/bugy-adventures/" }], state: "running", since: "2026" },
+				{ job: [{ text: "novarestaurant.ro", href: "/projects/nova-restaurant/" }], state: "running", since: "2026" },
+				{ job: [{ text: "mca-creativ.ro", href: "/projects/creativ-mca/" }], state: "running", since: "2026" },
 				{ job: ["TAHARA (not public yet)"], state: "wip", since: "2026" },
-				{ job: ["gym"], state: "running", since: "—" },
-				{ job: ["sleep"], state: "throttled", since: "—" },
+				{ job: ["World of Warcraft"], state: "running", since: "2015" },
 			],
 			notes: [
-				"From web design and Blender modelling to data pipelines and full-stack apps, I program a bit of everything.",
+				"From client sites and full-stack apps to test automation and Blender renders, I build a bit of everything.",
 			],
 		},
 		ro: {
 			rows: [
-				{ job: ["data engineering la Porsche Engineering"], state: "running", since: "apr. 2026" },
-				{ job: ["master, HPC și Big Data, Babeș-Bolyai"], state: "running", since: "2026–2028" },
-				{ job: [{ text: "aquoraspa.ro", href: "/ro/projects/aquora-spa/" }], state: "running", since: "2026" },
-				{ job: [{ text: "laracons.ro", href: "/ro/projects/laracons/" }], state: "running", since: "2026" },
-				{ job: [{ text: "fisko.ro", href: "/ro/projects/fisko/" }], state: "idle", since: "2026" },
+				{ job: ["QA automation la Porsche Engineering"], state: "running", since: "nov. 2026" },
+				{ job: ["master, Data Science, Babeș-Bolyai"], state: "running", since: "2026–2028" },
+				{ job: [{ text: "bugyadventures.ro", href: "/ro/projects/bugy-adventures/" }], state: "running", since: "2026" },
+				{ job: [{ text: "novarestaurant.ro", href: "/ro/projects/nova-restaurant/" }], state: "running", since: "2026" },
+				{ job: [{ text: "mca-creativ.ro", href: "/ro/projects/creativ-mca/" }], state: "running", since: "2026" },
 				{ job: ["TAHARA (încă nepublic)"], state: "wip", since: "2026" },
-				{ job: ["sală"], state: "running", since: "—" },
-				{ job: ["somn"], state: "throttled", since: "—" },
+				{ job: ["World of Warcraft"], state: "running", since: "2015" },
 			],
 			notes: [
-				"De la web design și modelare în Blender la pipeline-uri de date și aplicații full-stack, programez de toate.",
+				"De la site-uri pentru clienți și aplicații full-stack la testare automată și randări în Blender, construiesc de toate.",
 			],
 		},
 	} satisfies Record<Lang, { rows: NowRow[]; notes: string[] }>,

@@ -24,7 +24,7 @@ const { years, role, status, tech, links, features, shots } = project.data;
    real screenshots exist. */
 const [cover, ...rest] = (shots ?? []).filter((s) => s.src);
 
-/* The status names where the project lives ("Live at aquoraspa.ro", "Live
+/* The status names where the project lives ("Live at novarestaurant.ro", "Live
    demo"); that part becomes the link to it, matched on the link's domain or,
    failing that, its label. */
 const statusLink = (() => {

@@ -16,7 +16,7 @@ const hasPosts = readdirSync("./src/content/writing").some((f) =>
 );
 
 export default defineConfig({
-	site: "https://horatiu-portfolio.vercel.app",
+	site: "https://zelu-portfolio.vercel.app",
 	/* English at the root, Romanian under /ro/. Paths are otherwise the same
 	   in both; src/i18n/ui.ts holds the helpers and the interface copy. */
 	i18n: {

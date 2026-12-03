@@ -28,7 +28,7 @@ export const projectGroupKeys = [
 export type ProjectGroup = (typeof projectGroupKeys)[number];
 
 const en = {
-	role: "Data engineer & software developer.",
+	role: "QA automation engineer & software developer.",
 	basedIn: "Based in Cluj-Napoca, Romania.",
 	openToWork: "Open to remote work and software projects",
 	nav: {
@@ -45,7 +45,7 @@ const en = {
 	allProjects: "All projects",
 	projectsTitle: "Projects",
 	projectsDescription:
-		"Projects by Horațiu-Gabriel Maier: client sites that are live, products, concepts, and research on cryptographic image watermarking.",
+		"Projects by Popa Zelu Andrei: live sites for clients, designed and built from scratch.",
 	groups: {
 		client: "Client work",
 		products: "Products",
@@ -59,12 +59,12 @@ const en = {
 	next: "Next",
 	experienceTitle: "Experience",
 	experienceDescription:
-		"Where Horațiu-Gabriel Maier has worked and studied: data engineering, client sites, the products he builds, his degrees and the languages he speaks.",
+		"Where Popa Zelu Andrei has worked and studied: QA automation, client sites and design, degrees and languages.",
 	work: "Work",
 	education: "Education",
 	languages: "Languages",
 	nowTitle: "Now",
-	nowDescription: "What Horațiu-Gabriel Maier is doing this month.",
+	nowDescription: "What Popa Zelu Andrei is doing this month.",
 	nowColumns: { pid: "PID", job: "JOB", state: "STATE", since: "SINCE" },
 	states: { running: "running", wip: "wip", idle: "idle", throttled: "throttled" },
 	updated: "Last updated",
@@ -76,7 +76,7 @@ const en = {
 type Ui = typeof en;
 
 const ro: Ui = {
-	role: "Data engineer & software developer.",
+	role: "QA automation engineer & software developer.",
 	basedIn: "Din Cluj-Napoca, România.",
 	openToWork: "Disponibil pentru remote și proiecte software",
 	nav: {
@@ -93,7 +93,7 @@ const ro: Ui = {
 	allProjects: "Toate proiectele",
 	projectsTitle: "Proiecte",
 	projectsDescription:
-		"Proiectele lui Horațiu-Gabriel Maier: site-uri pentru clienți, live, produse, concepte și cercetare despre semnături criptografice ascunse în imagini.",
+		"Proiectele lui Popa Zelu Andrei: site-uri pentru clienți, live, proiectate și construite de la zero.",
 	groups: {
 		client: "Pentru clienți",
 		products: "Produse",
@@ -107,12 +107,12 @@ const ro: Ui = {
 	next: "Următorul",
 	experienceTitle: "Experiență",
 	experienceDescription:
-		"Unde a lucrat și a studiat Horațiu-Gabriel Maier: data engineering, site-uri pentru clienți, produsele pe care le construiește, studiile și limbile pe care le vorbește.",
+		"Unde a lucrat și a studiat Popa Zelu Andrei: QA automation, site-uri pentru clienți și design, studii și limbi.",
 	work: "Experiență profesională",
 	education: "Educație",
 	languages: "Limbi",
 	nowTitle: "Acum",
-	nowDescription: "Ce face Horațiu-Gabriel Maier luna asta.",
+	nowDescription: "Ce face Popa Zelu Andrei luna asta.",
 	nowColumns: { pid: "PID", job: "PROCES", state: "STARE", since: "DIN" },
 	states: { running: "rulează", wip: "wip", idle: "inactiv", throttled: "limitat" },
 	updated: "Actualizat",

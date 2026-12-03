@@ -2,12 +2,5 @@
 	"$schema": "https://openapi.vercel.sh/vercel.json",
 	"framework": "astro",
 	"buildCommand": "npm run build",
-	"outputDirectory": "dist",
-	"redirects": [
-		{
-			"source": "/(.*)",
-			"destination": "https://kaivo.ro/horatiu/$1",
-			"permanent": true
-		}
-	]
+	"outputDirectory": "dist"
 }
