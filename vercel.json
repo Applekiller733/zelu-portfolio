@@ -5,8 +5,8 @@
 	"outputDirectory": "dist",
 	"redirects": [
 		{
-			"source": "/:path*",
-			"destination": "https://kaivo.ro/horatiu/:path*",
+			"source": "/(.*)",
+			"destination": "https://kaivo.ro/horatiu/$1",
 			"permanent": true
 		}
 	]
