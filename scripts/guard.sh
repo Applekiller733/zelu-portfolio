@@ -8,8 +8,8 @@ cd "$root"
 status=0
 
 # Words that must not appear anywhere on the site (case-insensitive).
-# Aquora Spa and Lara Cons are live and their owners agreed to be shown, so
-# they are no longer here. TAHARA may be named only as unreleased work.
+# Client names are not here: the sites shown are live and agreed. TAHARA may
+# be named only as unreleased work.
 denylist='BEGIN [A-Z ]*PRIVATE KEY'
 if grep -rniE "$denylist" src public dist 2>/dev/null; then
 	echo "guard: denylisted term found (see above)" >&2

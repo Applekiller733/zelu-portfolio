@@ -23,7 +23,7 @@ Then open http://localhost:4321. Other scripts:
 ```
 src/
   components/   Shell (the identity column), Glyphs, CustomCursor, Shot, Rich,
-                TraceChart, and the page bodies
+                and the page bodies
   content/      projects (en/ and ro/) and writing, as MDX
   data/         site.ts — name, links, about, experience, languages, Now
   i18n/         ui.ts — interface copy in both languages and the path helpers

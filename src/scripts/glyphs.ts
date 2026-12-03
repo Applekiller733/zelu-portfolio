@@ -3,15 +3,15 @@
    - The field: sparse Greek letters and square specks of dust drifting on a
      slow current, pushed aside and lit up by the cursor. Dimmed where they
      pass behind text, so they never compete with it.
-   - The intro (home page, once per visit): the first name is written in
+   - The intro (home page, once per visit): the word in WORD is written in
      glyphs across the screen, crumbles into dust, and characters fly out of
      the dust into the name in the identity column, each real letter lighting
      up as they land. What dust lingers becomes the field. Any scroll, click
      or key hurries it; scrolling away ends it.
    - Hover: section and link labels decode through Greek letters.
 
-   Adapted from the glyph engine I wrote for laracons.ro. Characters are drawn
-   once into an atlas and copied out of it each frame, never typeset per frame.
+   Characters are drawn once into an atlas and copied out of it each frame,
+   never typeset per frame.
    Under reduced motion the field is drawn once and nothing moves. */
 
 type RGB = [number, number, number];
@@ -486,7 +486,7 @@ function measureLetters(el: HTMLElement, lift: number): Letter[] {
 	return out;
 }
 
-const WORD = "HORAȚIU";
+const WORD = "ZELU";
 const WRITE = 1.1;
 const SCRAMBLE_T = 0.3;
 const HOLD = 0.45;

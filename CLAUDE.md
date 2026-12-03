@@ -1,6 +1,7 @@
 # CLAUDE.md
 
-Personal portfolio site of Horațiu-Gabriel Maier (data engineer, Cluj-Napoca).
+Personal portfolio site of Popa Zelu Andrei (QA automation engineer and
+software developer, Cluj-Napoca).
 Audience: hiring managers and engineers at US/EU companies hiring remotely.
 The site is in English at `/` and in Romanian under `/ro/`, with the same paths
 otherwise; every page and project exists in both. The owner talks to Claude in
@@ -11,8 +12,7 @@ column on the left (name, role, status, sections, links, EN/RO) and the page on
 the right, no header or footer, light/dark from the system only (no toggle),
 Inter plus Meslo mono, the custom cursor, Lenis smooth scroll, the entrance
 stagger, and the glyph layer: Greek letters and pixel dust behind the page and
-the name written in glyphs on the home page, adapted from the engine written
-for laracons.ro.
+the name written in glyphs on the home page.
 
 ## Stack rules
 
@@ -23,6 +23,7 @@ for laracons.ro.
   reveal. All of it is ornament: the site must read fine with JS off and under
   reduced motion.
 - Deployed on Vercel: `main` is production, every other branch gets a preview URL.
+  The portfolio's public home is kaivo.ro/zelu/.
 
 ## Commands
 
@@ -44,7 +45,7 @@ riskier changes, push a branch first and check its Vercel preview URL.
 
 ## Where things live
 
-- `src/data/site.ts` — name, role, links, the X handle, the `showCV` flag, and,
+- `src/data/site.ts` — name, role, links, the `showCV` flag, and,
   in both languages, the home page text (`about`), the experience list
   (`experience`, which carries the approved employer paragraphs), the degrees
   (`education`) and the spoken languages (`languages`), both shown on the
@@ -71,7 +72,7 @@ Confident, plain, concrete, first person. Every claim carries a number, a link,
 or a concrete noun. No "passionate", "cutting-edge", "leveraging", "seamless",
 no emojis, no exclamation marks. Never round numbers up; if something was not
 measured, say "designed for", not "handles". Use only numbers that come from a
-source (the thesis, a benchmark CSV, the repo).
+source (the live site, the repo).
 
 Project pages sell the result, not the recipe: what it does for its owner or
 user, and what a client would care about (speed on weak phones, bot
@@ -84,15 +85,10 @@ work is described in the plural ("we built"), not split person by person.
 - Anything about Porsche Engineering beyond the approved paragraph in
   `site.ts`: no client names, internal numbers, internal project names, or
   screenshots of internal tools.
-- Any claim that Perfect Shift was built at or for an employer. It is a
-  personal project; it may be described as a proof of concept for in-vehicle
-  infotainment.
-- Client work that is not finished or not agreed by the client. Lara Cons and
-  Aquora Spa are live and agreed. On Aquora Spa, I designed and built the
-  site, wrote the Blender render scripts and modelled part of the products;
-  the 3D app in Unity is a colleague's, which takes one line, not the role
-  field. Almax Residence is a demo nobody commissioned and must always say
-  so.
+- Client work that is not finished or not agreed by the client. Bugy
+  Adventures, Nova Restaurant and CREATIV MCA are live. Their screenshots are
+  taken from the live sites; leave out personal contact details of the
+  clients' own staff.
 - TAHARA beyond one line on the Now page, marked as not public yet, until it
   launches.
 - Personal contact details beyond the email in `site.ts` (no phone, no address).
