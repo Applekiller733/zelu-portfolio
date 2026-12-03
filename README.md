@@ -1,4 +1,4 @@
-# horatiu-portfolio
+# zelu-portfolio
 
 My personal site, in English and Romanian: who I am on the left, and on the
 right the projects I've built, where I've worked and studied, and what I'm
