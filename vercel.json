@@ -7,7 +7,7 @@
 		{
 			"source": "/(.*)",
 			"destination": "https://kaivo.ro/zelu/$1",
-			"permanent": false
+			"permanent": true
 		}
 	]
 }
